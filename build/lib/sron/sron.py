@@ -88,3 +88,5 @@ class MutedColormap(Colormap):
             self.colorscheme.append('#DDDDDD')  # pale grey
 
         self.generate()
+
+
