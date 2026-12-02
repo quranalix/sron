@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sron"
+version = "0.4.0"
+description = "SRON-inspired Matplotlib colormaps"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = ["matplotlib"]
+authors = [
+  { name = "Olivier van der Toorn", email = "oliviervdtoorn@gmail.com" },
+]

@@ -1,92 +1,104 @@
 #!/usr/bin/env python3
-"""Colormaps based on https://personal.sron.nl/~pault/
-"""
+"""SRON-inspired categorical and sequential color palettes for Matplotlib."""
+
 from matplotlib.colors import LinearSegmentedColormap
 
 
-class Colormap():
-    """Base colormap.
-    """
-    name = 'SRON'
+def _validate_number_of_patches(number_of_patches):
+    if isinstance(number_of_patches, bool) or not isinstance(number_of_patches, int):
+        raise TypeError("number_of_patches must be an integer")
+    if number_of_patches < 1:
+        raise ValueError("number_of_patches must be at least 1")
+
+
+class Colormap:
+    """Base colormap built from the SRON default color scheme."""
+
+    name = "SRON"
     colorscheme = [
-        '#FFFFFF',  # white
-        '#DDAA33',  # yellow
-        '#BB5566',  # red
-        '#004488',  # blue
-        '#000000'   # black
+        "#FFFFFF",
+        "#DDAA33",
+        "#BB5566",
+        "#004488",
+        "#000000",
     ]
-    colormap = None
 
     def __init__(self, number_of_patches=4):
-        """Creates a color map.
-        """
+        """Create a Matplotlib colormap with the requested discrete resolution."""
+        _validate_number_of_patches(number_of_patches)
         self.number_of_patches = number_of_patches
+        self.colormap = None
         self.generate()
 
     def __call__(self, value):
-        if self.colormap is None:
-            self.generate()
-
         return self.colormap(value)
 
     def generate(self):
+        """Build or rebuild the underlying Matplotlib colormap."""
         self.colormap = LinearSegmentedColormap.from_list(
             self.name,
             self.colorscheme,
-            N=self.number_of_patches)
+            N=self.number_of_patches,
+        )
 
 
 class BrightColormap(Colormap):
-    def __init__(self, number_of_patches, grey=True):
-        self.number_of_patches = number_of_patches
-        self.colorscheme = [
-            '#4477AA',  # blue
-            '#66CCEE',  # cyan
-            '#228833',  # green
-            '#CCBB44',  # yellow
-            '#EE6677',  # red
-            '#AA3377',  # purple
-        ]
-        if grey is True:
-            self.colorscheme.append('#BBBBBB')  # grey
+    """High-contrast palette for categorical scientific plots."""
 
-        self.generate()
+    name = "SRON Bright"
+
+    def __init__(self, number_of_patches=4, grey=True):
+        self.colorscheme = [
+            "#4477AA",
+            "#66CCEE",
+            "#228833",
+            "#CCBB44",
+            "#EE6677",
+            "#AA3377",
+        ]
+        if grey:
+            self.colorscheme.append("#BBBBBB")
+        super().__init__(number_of_patches)
 
 
 class VibrantColormap(Colormap):
-    def __init__(self, number_of_patches, grey=True):
-        self.number_of_patches = number_of_patches
-        self.colorscheme = [
-            '#0077BB',  # blue
-            '#33BBEE',  # cyan
-            '#009988',  # teal
-            '#EE7733',  # orange
-            '#CC3311',  # red
-            '#EE3377',  # magenta
-        ]
-        if grey is True:
-            self.colorscheme.append('#BBBBBB')  # grey
+    """Vivid palette for presentations and attention-sensitive plots."""
 
-        self.generate()
+    name = "SRON Vibrant"
+
+    def __init__(self, number_of_patches=4, grey=True):
+        self.colorscheme = [
+            "#0077BB",
+            "#33BBEE",
+            "#009988",
+            "#EE7733",
+            "#CC3311",
+            "#EE3377",
+        ]
+        if grey:
+            self.colorscheme.append("#BBBBBB")
+        super().__init__(number_of_patches)
 
 
 class MutedColormap(Colormap):
-    def __init__(self, number_of_patches, grey=True):
-        self.number_of_patches = number_of_patches
-        self.colorscheme = [
-            '#332288',  # indigo
-            '#88CCEE',  # cyan
-            '#44AA99',  # teal
-            '#117733',  # green
-            '#999933',  # olive
-            '#DDCC77',  # sand
-            '#CC6677',  # rose
-            '#882255',  # wine
-            '#AA4499',  # purple
-        ]
-        if grey is True:
-            self.colorscheme.append('#DDDDDD')  # pale grey
+    """Low-saturation palette for reports and accessible publication figures."""
 
-        self.generate()
+    name = "SRON Muted"
+
+    def __init__(self, number_of_patches=4, grey=True):
+        self.colorscheme = [
+            "#332288",
+            "#88CCEE",
+            "#44AA99",
+            "#117733",
+            "#999933",
+            "#DDCC77",
+            "#CC6677",
+            "#882255",
+            "#AA4499",
+        ]
+        if grey:
+            self.colorscheme.append("#DDDDDD")
+        super().__init__(number_of_patches)
 
 
