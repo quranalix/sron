@@ -8,4 +8,4 @@ is_student = True
 
 print("age:",age) 
 print("height:",height)
-print("is student:")
+print("is student:", is_studen
