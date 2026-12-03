@@ -1,0 +1,23 @@
+HavenZero/
+│
+├── README.md
+├── CONSTITUTION.md
+├── PRINCIPLES.md
+├── ARCHITECTURE.md
+│
+├── docs/
+│   ├── philosophy.md
+│   ├── autonomy.md
+│   ├── privacy.md
+│   └── evolution.md
+│
+├── havenzero/
+│   ├── __init__.py
+│   ├── main.py
+│   ├── memory.py
+│   ├── reasoning.py
+│   └── safeguards.py
+│
+├── tests/
+│
+└── requirements.txt
